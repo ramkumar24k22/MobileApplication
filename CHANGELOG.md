@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [Unreleased] - 2026-12-24 18:50 IST
+
+### Progress
+
+Added the OpenSource Starter React/Vite client with Tailwind CSS, a responsive dark dashboard, sidebar navigation, project/contribution guides, and profile.
+Added an Express GitHub REST API integration for live beginner-friendly issues, repository language metadata, search, labels, sorting, and pagination.
+Added Explore Issues and Explore Repositories tabs, live repository cards with stars/forks and matching issues, retryable API errors, and true OR matching by merging per-language GitHub searches with cached pages.
+Filtered issue and repository descriptions to English, removed the global repository-warning banner, and kept metadata availability visible on affected repository cards.
+Added localStorage-backed preferred languages and saved issues, server-only optional GitHub token configuration, API tests, and setup/run documentation.
+Preserved the existing `Source-Code/` project structure and Flutter scaffold; the web application lives in `Source-Code/client` and `Source-Code/server`.
+Verified the production client build and all 7 Express/GitHub API tests, including English-only results, multi-language merging, repository aggregation, and rate-limit handling.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
