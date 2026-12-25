@@ -1,13 +1,8 @@
 # Build output
 **/.dart_tool/
 **/build/
-**/node_modules/
-**/dist/
 **/.idea/
 **/*.iml
-**/.env
-**/.env.*
-!**/.env.example
 **/android/.gradle/
 **/android/local.properties
 **/.flutter-plugins-dependencies
@@ -26,3 +21,12 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Node.js / Web app artifacts and secrets
+**/node_modules/
+**/dist/
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+
