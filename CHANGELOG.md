@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c88ead7] - 2026-12-28 21:41:00 IST
+
+- **Progression**: `a56c8d7` --> `c88ead7`
+- **Old Commit Hash**: `a56c8d7`
+- **New Commit Hash**: `c88ead7`
+- **Timestamp (IST)**: `2026-12-28 21:41:00 IST`
+- **Commit Message**: `feat(release): remove login gate, update Flutter app and release APK v1.1.1`
+
+### Progression Summary
+- Removed the initial GitHub login gate in the **Flutter Android app** (`Source-Code/flutter_app/lib/main.dart`) so Home/Dashboard opens directly (optional GitHub Sign in remains in the Profile app bar).
+- Set the **React web app** (`Source-Code/client/src/App.jsx`) to open directly on **Dashboard** without login.
+- Added the upgraded **Dashboard**, editable **Student Profile** (`profile_page.dart` with Full Name, GitHub Username, Email, College, Degree/Department, Skills chips, Short Bio, GitHub URL, Edit/Save Changes), and **AI Help Assistant** chatbot (`ai_assistant_sheet.dart`) to the Flutter app.
+- Bumped Flutter version to `1.1.1+3`, rebuilt the release APK (`50.1 MB` / `52,568,154` bytes), and updated `apk/FirstPR-1.1.1.apk` and `apk/FirstPR-1.0.0.apk`.
+- Updated `App.test.jsx` (`16/16` client tests passed) and `widget_test.dart` (`6/6` Flutter tests passed, `flutter analyze` `0` issues).
+
+---
+
 ## [0ad5341] - 2026-12-28 19:33:00 IST
 
 - **Progression**: `e1ab5d9` --> `0ad5341`
