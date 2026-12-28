@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'models/issue.dart';
+import 'screens/ai_assistant_sheet.dart';
 import 'screens/login_page.dart';
 import 'screens/profile_page.dart';
 import 'services/api_client.dart';
@@ -420,17 +421,6 @@ class _FirstPrHomeState extends State<FirstPrHome> {
     if (!_ready) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    if (_profile == null) {
-      return LoginPage(
-        authService: _githubAuth,
-        initialClientId: _githubClientId,
-        initialError: _authError,
-        onSignedIn: _handleSignedIn,
-        onClientIdSaved: (clientId) {
-          setState(() => _githubClientId = clientId);
-        },
-      );
-    }
     final titles = [
       'FirstPR',
       'Explore issues',
@@ -438,6 +428,17 @@ class _FirstPrHomeState extends State<FirstPrHome> {
       'Profile',
       'Settings',
     ];
+    final activeProfile =
+        _profile ??
+        const GitHubProfile(
+          login: 'guest',
+          name: 'Student Contributor',
+          avatarUrl: '',
+          htmlUrl: 'https://github.com',
+          bio: 'Browsing beginner-friendly GitHub issues without signing in.',
+          publicRepos: 0,
+          followers: 0,
+        );
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab]),
@@ -447,6 +448,29 @@ class _FirstPrHomeState extends State<FirstPrHome> {
               tooltip: 'Refresh',
               onPressed: _loading ? null : _refresh,
               icon: const Icon(Icons.refresh),
+            ),
+          if (_tab == 3 && _profile == null)
+            TextButton.icon(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LoginPage(
+                      authService: _githubAuth,
+                      initialClientId: _githubClientId,
+                      initialError: _authError,
+                      onSignedIn: (token, profile) async {
+                        await _handleSignedIn(token, profile);
+                        if (context.mounted) Navigator.of(context).pop();
+                      },
+                      onClientIdSaved: (clientId) {
+                        setState(() => _githubClientId = clientId);
+                      },
+                    ),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.login, size: 16),
+              label: const Text('Sign in'),
             ),
           if (_tab == 3)
             IconButton(
@@ -463,7 +487,8 @@ class _FirstPrHomeState extends State<FirstPrHome> {
           _explore(),
           _saved(),
           ProfilePage(
-            profile: _profile!,
+            profile: activeProfile,
+            savedCount: _savedIssues.length,
             onSignOut: () {
               _signOut();
             },
@@ -471,6 +496,20 @@ class _FirstPrHomeState extends State<FirstPrHome> {
           ),
           _settings(),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFF0C1A2E),
+        foregroundColor: const Color(0xFF22D3EE),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30),
+          side: const BorderSide(color: Color(0xFF22D3EE)),
+        ),
+        onPressed: () => showAiHelpAssistant(
+          context,
+          githubUsername: _profile?.login ?? '',
+        ),
+        icon: const Icon(Icons.auto_awesome, size: 18),
+        label: const Text('AI Help'),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -506,60 +545,210 @@ class _FirstPrHomeState extends State<FirstPrHome> {
   }
 
   Widget _dashboard() {
+    final gfi = _stats?['goodFirstIssueCount'];
+    final hw = _stats?['helpWantedCount'];
+    final gfiVal = gfi is num ? gfi.toInt() : 0;
+    final hwVal = hw is num ? hw.toInt() : 0;
+    final total = (gfiVal + hwVal) == 0 ? 1 : (gfiVal + hwVal);
+    final gfiFlex = (gfiVal / total * 100).round().clamp(1, 99);
+    final hwFlex = 100 - gfiFlex;
+
     return RefreshIndicator(
       onRefresh: _refresh,
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Find your first open-source contribution',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Browse beginner-friendly GitHub issues, save opportunities, and open them on GitHub.',
-                    style: TextStyle(color: _muted, height: 1.4),
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: () {
-                      setState(() => _tab = 1);
-                      _refresh();
-                    },
-                    icon: const Icon(Icons.explore_outlined),
-                    label: const Text('Explore issues'),
-                  ),
-                ],
+          // Welcome Hero Card
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF0C1A2E), Color(0xFF161B22), Color(0xFF0D1117)],
               ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFF30363D)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF238636).withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: const Color(0xFF2EA043).withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: const Text(
+                    'FirstPR v1.1 · Student Workspace',
+                    style: TextStyle(
+                      color: Color(0xFF3FB950),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  _profile != null
+                      ? 'Welcome back, @${_profile!.login}'
+                      : 'Welcome to FirstPR',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Track your contributions, explore beginner-friendly GitHub issues, and chat with the AI Help Assistant.',
+                  style: TextStyle(color: _muted, height: 1.4, fontSize: 13),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF238636),
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () {
+                        setState(() => _tab = 1);
+                        _refresh();
+                      },
+                      icon: const Icon(Icons.explore_outlined, size: 16),
+                      label: const Text('Explore Issues'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => showAiHelpAssistant(
+                        context,
+                        githubUsername: _profile?.login ?? '',
+                      ),
+                      icon: const Icon(
+                        Icons.auto_awesome,
+                        size: 16,
+                        color: Color(0xFF22D3EE),
+                      ),
+                      label: const Text('AI Help'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => setState(() => _tab = 3),
+                      icon: const Icon(Icons.person_outline, size: 16),
+                      label: const Text('Profile'),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 12),
+
+          // KPI Cards Grid
+          Row(
+            children: [
+              Expanded(
+                child: _MetricCard(
+                  title: 'Saved Issues',
+                  value: '${_savedIssues.length}',
+                  accent: const Color(0xFF22D3EE),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _MetricCard(
+                  title: 'Public Repos',
+                  value: '${_profile?.publicRepos ?? 0}',
+                  accent: const Color(0xFF3FB950),
+                ),
+              ),
+            ],
+          ),
           if (_stats != null) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
                   child: _MetricCard(
-                    title: 'Good first issues',
-                    value: _formatCount(_stats!['goodFirstIssueCount']),
+                    title: 'Good First Issues',
+                    value: _formatCount(gfi),
+                    accent: const Color(0xFF22D3EE),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 Expanded(
                   child: _MetricCard(
-                    title: 'Help wanted',
-                    value: _formatCount(_stats!['helpWantedCount']),
+                    title: 'Help Wanted',
+                    value: _formatCount(hw),
+                    accent: const Color(0xFF3FB950),
                   ),
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Contribution Statistics · Label Ratio',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: SizedBox(
+                        height: 10,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: gfiFlex,
+                              child: Container(color: const Color(0xFF22D3EE)),
+                            ),
+                            Expanded(
+                              flex: hwFlex,
+                              child: Container(color: const Color(0xFF3FB950)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'good first issue ($gfiFlex%)',
+                          style: const TextStyle(
+                            color: Color(0xFF22D3EE),
+                            fontSize: 11,
+                          ),
+                        ),
+                        Text(
+                          'help wanted ($hwFlex%)',
+                          style: const TextStyle(
+                            color: Color(0xFF3FB950),
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           _sectionHeader(
             'Recently updated',
             onTap: () {
@@ -1035,25 +1224,39 @@ class _IssueLabel extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.title, required this.value});
+  const _MetricCard({
+    required this.title,
+    required this.value,
+    this.accent = const Color(0xFF22D3EE),
+  });
 
   final String title;
   final String value;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: const TextStyle(color: _muted, fontSize: 12)),
+            Container(
+              height: 3,
+              width: 28,
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
             const SizedBox(height: 8),
+            Text(title, style: const TextStyle(color: _muted, fontSize: 12)),
+            const SizedBox(height: 4),
             Text(
               value,
               style: const TextStyle(
-                fontSize: 24,
+                fontSize: 22,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFFE6EDF3),
               ),

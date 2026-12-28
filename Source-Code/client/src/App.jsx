@@ -15,7 +15,7 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import IssueDetailsPage from './pages/IssueDetailsPage.jsx';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('landing');
+  const [activePage, setActivePage] = useState('dashboard');
   const [previousPage, setPreviousPage] = useState('explore');
   const [mobileOpen, setMobileOpen] = useState(false);
 

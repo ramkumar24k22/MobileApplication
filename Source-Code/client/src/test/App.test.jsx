@@ -391,13 +391,8 @@ describe('FirstPR App', () => {
     });
   });
 
-  it('renders the landing page and enters dashboard with all 6 sidebar items', async () => {
+  it('opens directly on Dashboard with all 6 sidebar items without login', async () => {
     render(<App />);
-    expect(
-      screen.getByRole('heading', { name: /start your open-source journey/i })
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /open dashboard/i }));
 
     const sidebar = screen.getByRole('navigation', { name: /sidebar navigation/i });
     expect(within(sidebar).getByRole('button', { name: /^dashboard$/i })).toBeInTheDocument();
@@ -414,7 +409,6 @@ describe('FirstPR App', () => {
 
   it('bookmarks an issue and persists it in localStorage under My Contributions', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /open dashboard/i }));
 
     const saveBtn = await screen.findByRole('button', { name: /save issue/i });
     fireEvent.click(saveBtn);
@@ -430,7 +424,6 @@ describe('FirstPR App', () => {
 
   it('navigates to Contribution Guide and Profile preferences', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /open dashboard/i }));
 
     fireEvent.click(screen.getByRole('button', { name: /^contribution guide$/i }));
     expect(
@@ -477,7 +470,6 @@ describe('FirstPR App', () => {
 
   it('opens Issue Details page with directory tree, docs, dynamic Git commands, and persisted progress', async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /open dashboard/i }));
 
     const detailsBtn = await screen.findByRole('button', { name: /^details$/i });
     fireEvent.click(detailsBtn);
