@@ -4,6 +4,7 @@ import { DEFAULT_PREFERENCES } from './data/guides.js';
 import { useLocalStorage } from './hooks/useLocalStorage.js';
 import Sidebar from './components/Sidebar.jsx';
 import TopBar from './components/TopBar.jsx';
+import AIHelpAssistant from './components/AIHelpAssistant.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ExploreIssuesPage from './pages/ExploreIssuesPage.jsx';
@@ -134,14 +135,17 @@ export default function App() {
 
   if (activePage === 'landing') {
     return (
-      <LandingPage
-        onEnterApp={(page) => setActivePage(page || 'dashboard')}
-        savedIds={savedIds}
-        onToggleSave={toggleSaveIssue}
-        onInspectIssue={openIssueDetails}
-        onOpenRepoGuide={openRepoGuide}
-        onRateLimit={setRateLimit}
-      />
+      <>
+        <LandingPage
+          onEnterApp={(page) => setActivePage(page || 'dashboard')}
+          savedIds={savedIds}
+          onToggleSave={toggleSaveIssue}
+          onInspectIssue={openIssueDetails}
+          onOpenRepoGuide={openRepoGuide}
+          onRateLimit={setRateLimit}
+        />
+        <AIHelpAssistant githubUsername={preferences.githubUsername} />
+      </>
     );
   }
 
@@ -259,6 +263,8 @@ export default function App() {
           )}
         </main>
       </div>
+
+      <AIHelpAssistant githubUsername={preferences.githubUsername} />
     </div>
   );
 }
