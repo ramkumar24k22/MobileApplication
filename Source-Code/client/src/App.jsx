@@ -126,6 +126,7 @@ export default function App() {
       window.localStorage.removeItem('oss_starter_pr_checks');
       window.localStorage.removeItem('oss_starter_guide_repo');
       window.localStorage.removeItem('oss_starter_issue_progress_v1');
+      window.localStorage.removeItem('oss_starter_student_profile');
     } catch {
       // Ignore storage errors
     }

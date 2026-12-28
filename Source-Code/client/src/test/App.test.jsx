@@ -39,13 +39,89 @@ describe('FirstPR App', () => {
     global.fetch = vi.fn().mockImplementation((url) => {
       const s = String(url);
       if (s.includes('/api/health')) {
+        if (s.includes('/api/users/') && s.includes('/contributions')) {
         return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
+            }),
+        });
+      }
+      return Promise.resolve({
           ok: true,
           json: () => Promise.resolve({ status: 'ok', authenticated: false, rateLimit: {} }),
         });
       }
       if (s.includes('/api/issues/stats')) {
+        if (s.includes('/api/users/') && s.includes('/contributions')) {
         return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
+            }),
+        });
+      }
+      return Promise.resolve({
           ok: true,
           json: () =>
             Promise.resolve({
@@ -57,7 +133,45 @@ describe('FirstPR App', () => {
         });
       }
       if (s.includes('/api/issues/example/open-repo/42')) {
+        if (s.includes('/api/users/') && s.includes('/contributions')) {
         return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
+            }),
+        });
+      }
+      return Promise.resolve({
           ok: true,
           json: () =>
             Promise.resolve({
@@ -85,7 +199,45 @@ describe('FirstPR App', () => {
         });
       }
       if (s.includes('/api/repos/example/open-repo/tree')) {
+        if (s.includes('/api/users/') && s.includes('/contributions')) {
         return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
+            }),
+        });
+      }
+      return Promise.resolve({
           ok: true,
           json: () =>
             Promise.resolve({
@@ -106,7 +258,45 @@ describe('FirstPR App', () => {
         });
       }
       if (s.includes('/api/repos/example/open-repo')) {
+        if (s.includes('/api/users/') && s.includes('/contributions')) {
         return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
+            }),
+        });
+      }
+      return Promise.resolve({
           ok: true,
           json: () =>
             Promise.resolve({
@@ -144,6 +334,44 @@ describe('FirstPR App', () => {
               },
               goodFirstIssues: [],
               rateLimit: { limit: 60, remaining: 56, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/') && s.includes('/contributions')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              username: 'ramkumar24k22',
+              totalPullRequests: 3,
+              totalIssuesOpened: 2,
+              pullRequests: [
+                {
+                  id: 700,
+                  number: 12,
+                  title: 'Fix button focus ring',
+                  merged: true,
+                  repository: { fullName: 'org/sample-repo' },
+                },
+              ],
+              issues: [],
+              rateLimit: { limit: 60, remaining: 55, resetAt: null, authenticated: false },
+            }),
+        });
+      }
+      if (s.includes('/api/users/')) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              login: 'ramkumar24k22',
+              name: 'Ramkumar',
+              avatarUrl: 'https://avatars.githubusercontent.com/u/1?v=4',
+              htmlUrl: 'https://github.com/ramkumar24k22',
+              bio: 'CS Student',
+              publicRepos: 9,
+              followers: 15,
+              following: 8,
             }),
         });
       }
@@ -210,7 +438,41 @@ describe('FirstPR App', () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /^profile$/i }));
-    expect(screen.getByRole('heading', { name: /profile & preferences/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /student profile/i })).toBeInTheDocument();
+    expect(screen.getByText(/total contributions/i)).toBeInTheDocument();
+    expect(screen.getByText(/completed projects/i)).toBeInTheDocument();
+
+    // Edit Profile, update details, add skill, and Save to localStorage
+    fireEvent.click(screen.getByRole('button', { name: /edit profile/i }));
+    fireEvent.change(screen.getByPlaceholderText(/ramkumar s/i), {
+      target: { value: 'Ramkumar S' },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/ramkumar24k22/i), {
+      target: { value: 'ramkumar24k22' },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/student@college\.edu/i), {
+      target: { value: 'ram@college.edu' },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/anna university/i), {
+      target: { value: 'Anna University' },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/type a skill/i), {
+      target: { value: 'React' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^add$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /save profile/i }));
+
+    const storedProfile = JSON.parse(
+      window.localStorage.getItem('oss_starter_student_profile')
+    );
+    expect(storedProfile.name).toBe('Ramkumar S');
+    expect(storedProfile.githubUsername).toBe('ramkumar24k22');
+    expect(storedProfile.email).toBe('ram@college.edu');
+    expect(storedProfile.college).toBe('Anna University');
+    expect(storedProfile.skills).toContain('React');
+
+    expect(await screen.findByText('Anna University')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /github\.com\/ramkumar24k22/i })).toBeInTheDocument();
   });
 
   it('opens Issue Details page with directory tree, docs, dynamic Git commands, and persisted progress', async () => {
