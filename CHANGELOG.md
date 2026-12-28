@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0ad5341] - 2026-12-28 19:33:00 IST
+
+- **Progression**: `e1ab5d9` --> `0ad5341`
+- **Old Commit Hash**: `e1ab5d9`
+- **New Commit Hash**: `0ad5341`
+- **Timestamp (IST)**: `2026-12-28 19:33:00 IST`
+- **Commit Message**: `feat(assistant): add responsive AI Help Assistant chatbot for GitHub and coding`
+
+### Progression Summary
+- Added `Source-Code/client/src/utils/assistantEngine.js` with built-in step-by-step explanations, personalized Git commands, copy-ready code examples, tips, and suggestion chips covering open source, GitHub workflows, and beginner coding topics.
+- Added `Source-Code/client/src/components/AIHelpAssistant.jsx` floating launcher and responsive dark-blue/cyan/green chat drawer with `localStorage` message history (`oss_starter_ai_chat_v1`), typing indicator, snippet copy buttons, and Clear Chat option.
+- Mounted `<AIHelpAssistant />` in `Source-Code/client/src/App.jsx` without modifying any existing pages or features.
+- Added `Source-Code/client/src/test/assistantEngine.test.jsx` (`6/6` server tests and `16/16` client tests passing, production build succeeded).
+
+---
+
 ## [7b9c410] - 2026-12-28 19:27:00 IST
 
 - **Progression**: `0d4f576` --> `7b9c410`
