@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [09b629d] - 2026-12-28 15:24:00 IST
+
+- **Progression**: `6b9ff54` --> `09b629d`
+- **Old Commit Hash**: `6b9ff54`
+- **New Commit Hash**: `09b629d`
+- **Timestamp (IST)**: `2026-12-28 15:24:00 IST`
+- **Commit Message**: `feat(pages): deploy FirstPR React app to GitHub Pages with direct API fallback`
+
+### Progression Summary
+- Added `.github/workflows/deploy-pages.yml` to build `Source-Code/client` with `VITE_BASE_PATH=/MobileApplication/` and deploy `dist/` to GitHub Pages (`https://ramkumar24k22.github.io/MobileApplication/`).
+- Updated `Source-Code/client/vite.config.js` to read `VITE_BASE_PATH` (defaulting to `/`).
+- Added a static `github.io` fallback in `Source-Code/client/src/api/client.js` so GitHub Pages queries `https://api.github.com` directly while local dev/Express keeps using `/api/*`.
+- Verified `npm run test:server` (6/6), `npm run test:client` (12/12), and `VITE_BASE_PATH=/MobileApplication/ npm run build` all pass.
+
+---
+
 ## [d3472ed] - 2026-12-28 11:08:00 IST
 
 - **Progression**: `975331e` --> `d3472ed`
