@@ -1,6 +1,6 @@
 # FirstPR — Source Code
 
-Full-stack web application helping students discover real GitHub issues labelled `good first issue` and `help wanted`, inspect repository documentation, learn the open-source PR workflow, and track saved issues locally.
+Full-stack app helping students discover real GitHub issues labelled `good first issue` and `help wanted`. It includes a React web frontend, Flutter Android client, and Express API backend.
 
 ## Folder Structure
 
@@ -36,6 +36,11 @@ Source-Code/
         ├── utils/            # format.js, repoExplanations.js (tree builder, explanations, Git commands)
         └── test/             # Vitest unit & component tests
 ```
+
+The mobile app in `flutter_app/` is a Flutter Android client that shares the
+Express API with the React frontend. It supports GitHub OAuth Device Flow
+sign-in, an account profile, issue browsing and filters, and locally saved
+bookmarks. See `flutter_app/README.md` for GitHub OAuth App setup instructions.
 
 ## Prerequisites
 
@@ -99,3 +104,31 @@ cd Source-Code
 npm run test:server  # Node.js built-in test runner
 npm run test:client  # Vitest + React Testing Library
 ```
+
+### Build the Android app
+
+Install Flutter and the Android SDK, then deploy the Express API over HTTPS.
+Configure its base URL in the app's Settings screen after installation:
+
+```powershell
+cd flutter_app
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+The APK is generated at `flutter_app/build/app/outputs/flutter-apk/app-release.apk`.
+
+### Deploy the API to Render
+
+The repository-root `render.yaml` defines a free Render web service for
+`server/`. Push the repository to GitHub, sign in at Render, choose **New →
+Blueprint**, and connect this repository. Render reads `render.yaml` and deploys
+the API. A GitHub token is optional; add `GITHUB_TOKEN` to the service's
+environment variables on Render to increase GitHub API rate limits. Keep it
+private and never put it in the Flutter app.
+
+After the deploy succeeds, open `<your-render-service-url>/api/health` to verify
+the API. Copy only the service's HTTPS base URL (without `/api`) into the
+Flutter app's **Settings → API connection**.

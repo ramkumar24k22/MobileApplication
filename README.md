@@ -1,6 +1,6 @@
 # FirstPR
 
-Full-stack web application built with **React.js**, **Tailwind CSS**, **Node.js**, and **Express.js** to help students discover real beginner-friendly GitHub issues labelled `good first issue` and `help wanted`.
+Full-stack app with a **React.js** web client, **Flutter** Android client, and **Node.js/Express.js** backend to help students discover beginner-friendly GitHub issues labelled `good first issue` and `help wanted`.
 
 This repository preserves the existing template structure (`Source-Code/`, `assets/`, `apk/`, `setup/`), with the full-stack application located in [Source-Code/](Source-Code/).
 
@@ -20,6 +20,7 @@ This repository preserves the existing template structure (`Source-Code/`, `asse
 - **Real GitHub REST API Integration**: Zero dummy data — every issue, repository detail, count, and user contribution is fetched live from `https://api.github.com` through the Express backend.
 - **Secure API Credentials**: Optional `GITHUB_TOKEN` is loaded solely inside `Source-Code/server/.env` on the Node.js server and never exposed to the browser.
 - **Caching, Loading Indicators & Error Handling**: In-memory TTL caching, rate-limit quota indicator, skeleton loaders, AbortController cancellation, and clear error banners with retry actions.
+- **Flutter Android Client**: Search and filter beginner-friendly issues, inspect issue details, open issues on GitHub, save issues on device, sign in with GitHub OAuth Device Flow, and view a GitHub profile.
 
 ---
 
@@ -30,6 +31,7 @@ Common-Template-main/
 ├── Source-Code/              # FirstPR full-stack application
 │   ├── package.json          # Runner scripts (install:all, dev, build, start, test:*)
 │   ├── README.md             # Detailed app architecture & commands
+│   ├── flutter_app/          # Flutter Android client
 │   ├── server/               # Node.js + Express.js GitHub REST API proxy
 │   │   ├── .env.example      # Safe env template (copy to server/.env)
 │   │   ├── package.json
@@ -41,11 +43,17 @@ Common-Template-main/
 │       ├── tailwind.config.js
 │       └── src/
 ├── assets/                   # Screenshots & static repository assets
-├── apk/                      # Preserved template folder
+├── apk/                      # Release APK/AAB output folder
 ├── setup/                    # Preserved template setup & agent files
 ├── README.md
 └── CHANGELOG.md
 ```
+
+The Flutter Android client lives in `Source-Code/flutter_app/` and uses the
+existing Express API. `render.yaml` configures a Render Blueprint for deploying
+that API. After deploying it, configure the generated HTTPS base URL in the
+app's Settings. Run `flutter build apk --release` from the Flutter app folder;
+the output APK can be copied into `apk/`.
 
 ---
 

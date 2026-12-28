@@ -12,7 +12,7 @@ App name: <YOUR APP NAME>
 Statement: <1-2 lines: what the app does, and who it is for>
 Outcome: <1-2 lines: what "done" looks like when you open the app>
 Template: <TEMPLATE REPO URL, or the folder path on this machine>
-Working folder: Source-Code (the Flutter project lives and runs from here)
+Working folder: Source-Code/flutter_app (the Flutter project lives and runs from here)
 
 STANDING RULES - apply to every step below:
 - COMMIT CHECKPOINT: after finishing a step, or after any change at all, list the changed files
@@ -23,16 +23,10 @@ STANDING RULES - apply to every step below:
 - Every commit goes through the commit agent (skill commit-progression-changelog-builder):
   primary commit with my message, then a separate docs(changelog): record progression for <hash>
   commit, then push to origin. That is 2 commits per checkpoint; do not skip the changelog commit.
-- SCREENSHOT (Chrome): the app runs as `flutter run -d chrome --web-port=8080`. Keep Chrome
-  focused and maximized, then capture and save to assets/screenshots/NN-short-name.png
-  (01, 02, 03 ... in order):
+- SCREENSHOT (Android): run the app on an Android emulator or connected device, then capture
+  and save the device screen to assets/screenshots/NN-short-name.png (01, 02, 03 ...):
 
-      Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-      $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-      $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-      $g = [System.Drawing.Graphics]::FromImage($bmp)
-      $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-      $bmp.Save("assets\screenshots\01-dashboard.png")
+      adb exec-out screencap -p > assets\screenshots\01-dashboard.png
 
   Reference the file in that checkpoint's changelog entry. If the capture fails, write
   "screenshot not captured" - never fabricate one or reuse an older image.
@@ -69,8 +63,8 @@ STEP 2 - Implementation plan (show it before writing any code)
   4. Ask: "Commit these files?" (IMPLEMENTATION_PLAN.md)
 
 STEP 3 - File structure and first push
-  1. In Source-Code/: if empty, run
-       flutter create . --project-name <your_app> --org com.example --platforms=android,web
+  1. In Source-Code/flutter_app/: if empty, run
+       flutter create . --project-name <your_app> --org com.example --platforms=android
   2. Create the folder/file skeleton from the plan (empty or stub files, compiling).
   3. Print the resulting lib/ tree and confirm it matches IMPLEMENTATION_PLAN.md.
   4. Git: confirm the `origin` remote. If there is none, STOP and ask me for the URL -
@@ -93,9 +87,9 @@ STEP 4 - Build the app, milestone by milestone, with commits and screenshots
 STEP 5 - Release artifacts and final report
   1. flutter analyze and flutter test one last time (real output).
   2. flutter build apk --release
-     -> copy build/app/outputs/flutter-apk/app-release.apk to apk/<app_name>-1.0.0.apk
+     -> copy Source-Code/flutter_app/build/app/outputs/flutter-apk/app-release.apk to apk/<app_name>-1.0.0.apk
   3. flutter build appbundle --release
-     -> copy build/app/outputs/bundle/release/app-release.aab to apk/<app_name>-1.0.0.aab
+     -> copy Source-Code/flutter_app/build/app/outputs/bundle/release/app-release.aab to apk/<app_name>-1.0.0.aab
   4. Report the size of both files. Do NOT commit the .apk/.aab unless I say so - they are
      large build artifacts. Keep apk/README.md only.
   5. Keylogger check (Windows only - skip and say "unsupported on this OS" elsewhere):
@@ -117,7 +111,7 @@ FINAL REPORT - list for me:
 
 | Folder | Purpose |
 |---|---|
-| `Source-Code/` | The Flutter application. All `flutter` commands run from here. |
+| `Source-Code/flutter_app/` | The Flutter application. Run Flutter commands from here. |
 | `setup/` | Project scaffolding: the commit agent (`.agents/`), `AGENTS.md`, `COMMIT_COMMAND.md`, the keylogger. |
 | `apk/` | Release `.apk` / `.aab` copied here at the end. Generated, never hand-edited. |
 | `assets/` | Screenshots in `assets/screenshots/` — the 5–6 development images live here. |
@@ -125,9 +119,8 @@ FINAL REPORT - list for me:
 ## After the agent finishes
 
 ```powershell
-cd Source-Code
-flutter run -d chrome --web-port=8080     # quick preview
-flutter run                                # on a connected Android device
+cd Source-Code\flutter_app
+flutter run                                # on an Android emulator or connected device
 ```
 
 The keylogger: `cd setup\keylogger\Windows` → `.\build.ps1` → `.\run.ps1` → `.\check.ps1`.
