@@ -24,6 +24,36 @@ This repository preserves the existing template structure (`Source-Code/`, `asse
 
 ---
 
+## Frontend & Backend Tech Stack
+
+### Frontend (User Interface)
+- **Web App (`Source-Code/client/`)**
+  - **React.js** (`^18.3.1`) — builds all pages & components (Dashboard, Explore Issues, Issue Details, Project Guide, Contribution Guide, My Contributions, Profile, AI Help Assistant)
+  - **Tailwind CSS** (`^3.4.17`) + **PostCSS / Autoprefixer** — responsive dark-blue, cyan & green UI styling
+  - **Vite** (`^6.0.7`) — dev server (`http://localhost:5173`) & production bundler
+  - **Lucide React** (`^0.469.0`) — icons
+  - **Custom SVG Charts** — 6-month activity bar chart, label donut chart & circular learning progress ring
+  - **`localStorage`** — saves profile, preferences, bookmarks, checklist progress & AI chat history
+- **Mobile App (`Source-Code/flutter_app/`)**
+  - **Flutter** (`3.50.4`) & **Dart** (`3.14.4`) with **`material_ui`** (`^1.1.0`) — Android client (`apk/FirstPR-1.1.1.apk`, opens directly to Dashboard without login)
+  - **`shared_preferences`**, **`flutter_secure_storage`**, **`url_launcher`**, **`http`**
+
+### Backend (Server & API)
+- **Server (`Source-Code/server/`)**
+  - **Node.js** (`v26.15.1`) — JavaScript runtime
+  - **Express.js** (`^4.21.2`) — REST API server (`http://localhost:5000`) & static SPA hosting
+  - **GitHub REST API (`https://api.github.com`)** — live source for issues, labels, repos, directory trees, files, README/CONTRIBUTING docs, user profiles & PRs
+  - **`dotenv`** (`^16.4.7`) — loads optional `GITHUB_TOKEN` securely on the server (`.env`)
+  - **`helmet`** (`^8.0.0`) & **`cors`** (`^2.8.5`) — security headers & cross-origin access
+  - **In-memory TTL Cache** — reduces duplicate GitHub API calls & tracks rate-limit quota
+
+### How They Connect
+- **Local Development**: `React (localhost:5173)` → proxies `/api/*` → `Express (localhost:5000)` → `GitHub REST API`
+- **Production (GitHub Pages)**: `React (github.io)` → calls `https://api.github.com` directly when no backend server is running
+- **Production (Render)**: `React` / `Flutter APK` → `Express API (render.yaml)` → `GitHub REST API`
+
+---
+
 ## Repository Structure
 
 ```text
