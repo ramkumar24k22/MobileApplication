@@ -4,6 +4,20 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [296245a] - 2026-12-28 15:40:00 IST
+
+- **Progression**: `073d16a` --> `296245a`
+- **Old Commit Hash**: `073d16a`
+- **New Commit Hash**: `296245a`
+- **Timestamp (IST)**: `2026-12-28 15:40:00 IST`
+- **Commit Message**: `feat(pages): publish built FirstPR index.html and app-assets for GitHub Pages`
+
+### Progression Summary
+- Added `build.assetsDir` (`VITE_ASSETS_DIR`) support in `Source-Code/client/vite.config.js` so the GitHub Pages bundle outputs into `app-assets/` without conflicting with `assets/screenshots/`.
+- Published `.nojekyll`, `index.html`, and `app-assets/` at the repository root so GitHub Pages ("Deploy from a branch: main") serves the live **FirstPR** React application directly instead of rendering `README.md`.
+
+---
+
 ## [09b629d] - 2026-12-28 15:24:00 IST
 
 - **Progression**: `6b9ff54` --> `09b629d`
