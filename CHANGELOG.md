@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e73ce4b] - 2026-12-30 14:37:00 IST
+
+- **Progression**: `032f2ee` --> `e73ce4b`
+- **Old Commit Hash**: `032f2ee`
+- **New Commit Hash**: `e73ce4b`
+- **Timestamp (IST)**: `2026-12-30 14:37:00 IST`
+- **Commit Message**: `docs(readme): add Frontend & Backend tech stack and architecture section`
+
+### Progression Summary
+- Added the Frontend & Backend Tech Stack and Architecture connection diagram to `README.md` and pushed to `origin/main`.
+- Verified both `.gitkeep` placeholders (`assets/screenshots/.gitkeep` and `setup/keylogger/Windows/logs/.gitkeep`) remain tracked on `origin/main`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/` contains 14 local session logs spanning `2026-12-25` to `2026-12-29` (`2026-12-25__17-25-22.log` through `2026-12-29__14-36-55.log`, largest `2026-12-25__18-00-49.log` at 2.9 KB and `2026-12-26__10-12-08.log` at 2.1 KB), while raw `.log` files remain untracked locally per `.gitignore` (`*.log` / `!**/.gitkeep`).
+
+---
+
 ## [c88ead7] - 2026-12-28 21:41:00 IST
 
 - **Progression**: `a56c8d7` --> `c88ead7`
